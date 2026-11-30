@@ -98,6 +98,24 @@ select.ku{appearance:auto;-webkit-appearance:menulist}
 
 textarea.ku{resize:none;line-height:1.6}
 .card ul li{list-style:disc}
+/* ===== Ver0.27.0：授業資料の事例 ===== */
+.who{display:block;font-size:12px;color:var(--sub);font-weight:400;line-height:1.5}
+.usual{margin-top:8px;font-size:14.5px;line-height:1.7}
+.voice{margin-top:8px;padding:8px 12px;border-radius:4px 14px 14px 14px;background:var(--surface);border:1px solid var(--line);font-size:14.5px;line-height:1.7}
+.vtab{width:100%;font-size:13.5px;margin-top:6px;border-collapse:collapse}
+.vtab td{padding:6px 8px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+.vtab td:last-child{font-weight:700;padding-right:0}
+.pend{display:inline-block;font-size:11px;font-weight:700;color:var(--shu);border:1px solid var(--shu);border-radius:999px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.flow{list-style:none;margin:8px 0 0;padding:0}
+.card .flow li{list-style:none}
+.flow li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.flow li:first-child{border-top:0}
+.flow .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--ink);color:var(--surface);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.flow b{display:block;font-size:14px;line-height:1.5}
+.flow b+span{display:block;font-size:13px;color:var(--sub);line-height:1.5}
+.flow li.on .n{background:var(--shu)}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fcols ul{margin:4px 0 0 18px;padding:0;font-size:13.5px;line-height:1.7}
 /* ===== v20：ポップアップ／どうしてそう思った？／これまでの投稿 ===== */
 :root{--scrim:rgba(40,36,32,.5)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--scrim:rgba(0,0,0,.6)}}
@@ -188,7 +206,7 @@ const HINT_POOL=[
  {t:"離れた2か所を見比べて、つながりを探す",src:"いっぷ句（8つの見方）",tag:"link"},
  {t:"隅や背景の、小さなものに目を向ける",src:"いっぷ句",tag:"small"},
  {t:"ぱっと見て、どんな空気？にぎやか、静か、張りつめている",src:"いっぷ句",tag:"whole"}];
-const TAG={whole:{n:"全体の印象",clin:["意識・反応","姿勢・動き"]},person:{n:"人の様子",clin:["表情・痛み","意識・反応","姿勢・動き"]},odd:{n:"いつもと違うところ",clin:["顔色・皮膚","呼吸","表情・痛み"]},small:{n:"小さな手がかり",clin:["環境・機器","食事・水分"]},reason:{n:"事実と推測を分ける",clin:[]},more:{n:"見落としを探す",clin:[]},before:{n:"前後を想像する",clin:[]},predict:{n:"この後を予測する",clin:[]},color:{n:"色と形",clin:["顔色・皮膚"]},link:{n:"離れたものを結びつける",clin:[]}};
+const TAG={whole:{n:"全体の印象",clin:["本人の思い・力","動き・歩き方"]},person:{n:"人の様子",clin:["本人の思い・力","家族・支える人","手足・ことば・意識"]},odd:{n:"いつもと違うところ",clin:["手足・ことば・意識","血圧・脈・呼吸","体重・むくみ"]},small:{n:"小さな手がかり",clin:["薬の飲み方","暮らし・役割"]},reason:{n:"事実と推測を分ける",clin:[]},more:{n:"見落としを探す",clin:[]},before:{n:"前後を想像する",clin:[]},predict:{n:"この後を予測する",clin:[]},color:{n:"色と形",clin:["体重・むくみ"]},link:{n:"離れたものを結びつける",clin:["暮らし・役割","薬の飲み方"]}};
 function drawHints(){ const pool=shuffle(HINT_POOL), out=[], tags=new Set(); for(const h of pool){ if(out.length>=4) break; if(tags.has(h.tag)) continue; tags.add(h.tag); out.push(h);} return out; }
 
 // ===== いっぷ句の「8つの見方」（句の分析に使う） =====
@@ -212,23 +230,94 @@ const PEER_KU=[["誰か来る","首をそろえて","振り返る"],["休み時�
 
 // ===== 臨床の場面（毎回ランダム） =====
 const CASES=[
- {title:"70代女性　誤嚥性肺炎で入院2日目",prev:"昨夜から咳が増え、何度か目を覚ましていた。夕食は半分ほど。家族が帰ったあと、口数が少なかった。",
-  scene:"鼻に酸素の管。目を閉じて横を向いている。お盆の粥は半分残り、丸めたティッシュが置いてある。",img:true,vit:[["体温","37.2℃","37.9℃"],["脈拍","82回/分","98回/分"],["呼吸数","18回/分","24回/分"],["SpO₂（酸素1L）","96%","92%"],["血圧","128/74","122/70"]],
-  worstEx:["夜のうちに誤嚥をくり返し、呼吸が苦しくなる","痰が詰まって、息ができなくなる"],oddEx:["元気がないのは体ではなく、気持ちの落ち込みかもしれない","熱より先に、意識がぼんやりしてくる"],
-  pointEx:["呼びかけへの反応がいつもより遅い","唇の色が白っぽい","肩で息をしている","ティッシュに黄色い痰がある","呼び鈴が手の届かない所にある"],maj:["意識・反応","顔色・皮膚","呼吸","環境・機器"]},
- {title:"60代男性　大腸の手術の翌日",prev:"夜、痛みで眠れず、痛み止めを2回使った。明け方、一人でトイレに行こうとしてふらついた。",
-  scene:"ベッドの柵を握って起き上がろうとしている。顔をしかめ、額に汗。お腹の管と点滴がつながっている。",vit:[["体温","37.4℃","37.6℃"],["脈拍","88回/分","112回/分"],["血圧","132/80","104/62"],["痛み（0〜10）","4","7"],["排液","うすい赤","赤みが濃い"]],
-  worstEx:["ふらついて転び、頭を打つ","お腹の中で出血している"],oddEx:["痛みではなく、お腹の張りが強くなっている","我慢して、痛みを言い出せていない"],
-  pointEx:["顔をしかめ、額に汗をかいている","お腹の管の排液の色","柵を強く握って起き上がろうとしている","点滴の管が引っ張られている","顔色が少し白い"],maj:["表情・痛み","顔色・皮膚","姿勢・動き","環境・機器"]},
- {title:"80代女性　心不全で入院中",prev:"昨日から足のむくみが強くなった。夜、横になると息苦しいと言い、枕を2つ重ねて眠った。",
-  scene:"ベッドを起こして座っている。肩で息をし、足首がぱんぱんにむくんでいる。水差しは空。",vit:[["体重","52.0kg","53.4kg"],["脈拍","76回/分","94回/分"],["呼吸数","20回/分","26回/分"],["SpO₂","95%","91%"],["尿量（夜間）","600mL","250mL"]],
-  worstEx:["夜のうちに息苦しさが強まり、呼吸が保てなくなる","急に意識がもうろうとする"],oddEx:["水を飲みすぎていたことが、悪化のきっかけかもしれない","息苦しさより先に、不安で眠れなくなる"],
-  pointEx:["横になれず、座ったまま肩で息をしている","足首のむくみが昨日より強い","水差しが空になっている","唇の色が少し紫っぽい","話すと息切れする"],maj:["呼吸","顔色・皮膚","姿勢・動き","食事・水分"]},
- {title:"80代男性　足の骨の手術の2日後（認知症あり）",prev:"夕方から落ち着きがなく、点滴を気にして触っていた。夜は「家に帰る」と何度も言っていた。",
-  scene:"ベッドの端に足を下ろしかけている。点滴の管が腕に巻きついている。呼び鈴は床に落ちている。",vit:[["体温","36.8℃","38.1℃"],["脈拍","78回/分","104回/分"],["血圧","140/82","150/88"],["睡眠","ほぼ眠れず","―"],["排尿","夜間3回","朝まだなし"]],
-  worstEx:["ベッドから降りようとして転び、手術した足を痛める","点滴を自分で抜いてしまう"],oddEx:["落ち着きのなさは、痛みや熱のサインかもしれない","トイレに行きたいのに、言えずにいる"],
-  pointEx:["足をベッドの外に下ろしかけている","点滴の管が腕に巻きついている","呼び鈴が床に落ちている","顔が赤く、汗ばんでいる","同じことを何度も言っている"],maj:["意識・反応","姿勢・動き","環境・機器","表情・痛み"]}];
-const VIEWS=[{n:"意識・反応",kw:["目","眠","反応","返事","ぼんやり","意識","もうろう","何度も言","落ち着"]},{n:"顔色・皮膚",kw:["顔色","唇","白","紫","赤","むくみ","汗","皮膚","熱"]},{n:"表情・痛み",kw:["表情","眉","痛","苦し","しかめ","我慢","不安","落ち込"]},{n:"呼吸",kw:["息","呼吸","咳","痰","窒息"]},{n:"姿勢・動き",kw:["姿勢","横","起き","ふらつ","転","降り","座","下ろ","柵"]},{n:"環境・機器",kw:["点滴","管","酸素","呼び鈴","モニター","ベッド","排液"]},{n:"食事・水分",kw:["食","粥","水","飲","誤嚥"]}];
+ {id:"k1",name:"佐々木",title:"佐々木 正一さん 79歳",lead:"「病気」より先に、その人の普段を知る",photo:"img/case1.jpg",
+  alt:"普段の佐々木さん：食卓で妻と向かい合い、右手に箸を持って、笑顔で朝ごはんを食べている",
+  usual:[["暮らし","妻と2人暮らし。65歳まで会社員。退職後は妻との旅行や、自宅周辺の散歩を楽しんでいる。"],["健康・治療","高血圧で長年通院。降圧薬が処方されている。最近は自宅で血圧をあまり測らず、薬も時々飲み忘れている。"]],
+  voice:"別に具合が悪いわけじゃないからね。",
+  chTitle:"いつもの朝と、少し違いました",
+  change:[{who:"7:30 朝食中",t:"右手に持っていた箸を、突然落としました。"},{who:"妻が気づいたこと",t:"いつもより、少し話しにくそう"},{who:"本人",t:"なんだか……右手に力が入らないな。",v:1}],
+  pre:"「普段」と比べて、何が変わったでしょう？",
+  moreTitle:"10分後と、追加の情報",
+  more:[{h:"10分後……",t:["右手は再び動かせるようになり、話し方も普段と変わらなくなりました。"],v:[["本人","もう治ったから大丈夫だよ。病院まで行かなくてもいいだろう。"]]},
+   {h:"追加情報",sub:"皆さんが「知りたい」と考えた情報を少し加えます。",vit:[["血圧","178/96 mmHg"],["意識","清明"],["顔面の左右差","明らかな左右差なし"],["言語","言葉の異常なし"]],v:[["本人","一瞬、手が変な感じがしたことが前にもあったような気もする。"]]}],
+  look:"この「治った」を、あなたはどう考えますか？　背景と変化をつないで、気になるポイントを挙げましょう。",
+  bkw:["高血圧","血圧","薬","飲み忘","降圧","測らず","散歩","旅行","妻"],
+  worstEx:["脳梗塞を起こして、まひが残る","また右手が動かなくなり、今度は戻らない"],
+  oddEx:["「治った」と思って病院に行かず、次は一人のときに倒れる","薬の飲み忘れが続いて、血圧がさらに上がる"],
+  pointEx:["10分で治っても、また起こるかもしれない","血圧が178/96と高い","「前にもあった」と言っている","病院に行きたがらない","薬を時々飲み忘れている"],
+  xw:"一時的なまひと話しにくさは、脳梗塞の前ぶれかもしれない。近いうちに本格的な脳梗塞を起こし、まひや言葉の障がいが残る",
+  xo:"「もう治った」と本人も家族も安心して受診せず、次に起きたときに対応が遅れる",
+  xp:["右手の力が急に抜けて、箸を落とした（片側だけの変化）","話しにくさが同時に出た","10分ほどで元に戻った（一時的な変化）","血圧が178/96と高く、薬を時々飲み忘れている","「前にもあった気がする」（くり返している）","「病院まで行かなくても」と受診をためらっている"],
+  maj:["手足・ことば・意識","血圧・脈・呼吸","薬の飲み方","本人の思い・力"],
+  peers:["「治った」と言っているけど、本当に大丈夫か気になった","右手だけ力が入らないのは、片側だけの変化だと思う","血圧が高いのに、薬を飲み忘れているのが気になる","前にもあったなら、くり返しているのかも","奥さんが「話しにくそう」と気づいたのが大事だと思う"],
+  flow:{h:"佐々木さんで、何をした？",sub:"「今」を見るだけではなく、「この先」を考えた",steps:[["患者背景","高血圧・服薬状況"],["気づく","突然の片側上肢の変化／話しにくさ"],["関連づける","背景＋一過性の変化"],["予測する","「治った」で終わらせない"],["確認・対応へ","何をみて、どう動くか"]],msg:"患者背景と「いつもと違う変化」をつなげると、この先が見えてくる。",focus:["気づく","予測する"]}},
+ {id:"k2",name:"高橋",title:"高橋 和子さん 82歳",lead:"生活の中に、その人の価値観が見える",photo:"img/case2.jpg",
+  alt:"普段の高橋さん：喫茶店で友人と、ケーキと紅茶を前に笑い合っている",
+  usual:[["暮らし","5年前に夫を亡くし、一人暮らし。長女は車で20分ほどの場所に住み、週末に訪ねてくる。"],["楽しみ","火曜日と金曜日は近所の友人とスーパーへ。買い物の後、喫茶店で話すことを楽しみにしている。"],["既往・治療","心房細動と慢性心不全で外来通院中。"]],
+  voice:"できるうちは、自分のことは自分でしたい。",
+  chTitle:"最近、少し変わってきました",
+  change:[{who:"長女が気づいたこと",t:"週末に訪ねると、冷蔵庫の中がいつもより空いていました。友人との買い物にも、この2週間ほど行っていません。"},{who:"本人",t:"この頃ちょっと疲れるのよ。まあ、82歳だからこんなもんでしょ。",v:1}],
+  pre:"「年齢のせい」で片づけてよいでしょうか？",
+  moreTitle:"追加の情報（①〜③）",
+  more:[{h:"追加情報①",sub:"生活の変化に、身体の情報を重ねる",vfirst:1,v:[["本人","家の中なら大丈夫なんだけど、玄関から駐車場まで歩いただけでも、この頃は息が切れるの。"]],vit:[["血圧","128/74 mmHg"],["脈拍","112回/分・不規則"],["呼吸数","24回/分"],["SpO₂","93％"],["症状","労作時の息切れ"]]},
+   {h:"追加情報②",vit:[["体重","1週間で＋2.0 kg"],["浮腫","両側の足関節にみられる"],["夜間","横になると息苦しい"],["工夫","最近は枕を2つ重ねると楽"]]},
+   {h:"追加情報③",sub:"「薬を飲めていない」の背景",t:["長女が薬の残りを確認すると、少し余っていました。"],v:[["本人","利尿薬を飲むと何度もトイレに行きたくなるでしょう。買い物に行く日は、飲まないこともあるの。"],["本人","友達に迷惑をかけたくないしね。"]]}],
+  look:"ここまでの情報を「ひとまとまり」にすると、何が起きていそうですか。気になるポイントを挙げましょう。",
+  bkw:["心不全","心房細動","不整脈","心臓","一人暮らし","一人","ひとり","薬","買い物","友人","友達","喫茶","長女","自分で"],
+  worstEx:["心不全が悪くなって、夜に息ができなくなる","一人のときに苦しくなり、助けを呼べない"],
+  oddEx:["買い物に行けず、食事や薬がきちんととれていない","気持ちが落ち込んで、外に出なくなっている"],
+  pointEx:["少し歩いただけで息が切れる","1週間で体重が2kg増えている","脈が速くて不規則","枕を2つ重ねないと苦しい","買い物の日は利尿薬を飲んでいない"],
+  xw:"心不全の増悪（悪化）。夜に息が苦しくなり、一人のときに動けなくなって、入院が必要になる",
+  xo:"「迷惑をかけたくない」「自分のことは自分で」という思いから、つらさや薬のことを家族に言えていない",
+  xp:["「疲れる」「買い物に行かない」（活動が減っている）","少し歩くだけで息が切れる","脈が速く不規則（112回/分）、呼吸数24回/分、SpO₂ 93％","1週間で体重＋2kg、両足首のむくみ","横になると息苦しく、枕を2つ重ねている","買い物の日は利尿薬を飲まない（生活上の理由）"],
+  maj:["血圧・脈・呼吸","体重・むくみ","暮らし・役割","薬の飲み方"],
+  peers:["冷蔵庫が空なのは、買い物に行けていないからかも","「82歳だから」で片づけているのが気になる","体重が増えたのは、水がたまっているからかも","枕を2つ重ねるのは、横になると苦しいからだと思う","友達に迷惑をかけたくない気持ちが、薬を飲まない理由になっている"],
+  flow:{h:"高橋さんで、何をした？",sub:"ばらばらの情報を、意味のある全体像へ",steps:[["情報を拾う","「疲れる」「買い物に行かない」"],["関連づける","息切れ・脈拍・体重・浮腫・夜間症状"],["状態像をつくる","複数の情報が同じ方向を示す → 心不全の増悪を疑う"],["優先順位を考える","いま何を確認・対応するか"]],msg:"＋ 生活上の理由も「患者情報」になる。",focus:["関連づける"]}},
+ {id:"k3",name:"田村",title:"田村 一郎さん 77歳",lead:"まず、「パーキンソン病の人」ではない一郎さんを知る",photo:"img/case3.jpg",
+  alt:"普段の田村さん：麦わら帽子に手袋で、庭の花壇の手入れをしている。奥の縁側で妻が見守っている",
+  usual:[["暮らし","妻と2人暮らし。パーキンソン病と診断されて6年。"],["庭との時間","自宅を建てた頃から妻と少しずつ庭を整えてきた。退職後は、花や野菜を育てることが毎日の楽しみ。"],["役割","収穫した野菜を近所に配ることもある。"]],
+  voice:"仕事を辞めてからは、この庭が私の日課みたいなものだよ。",
+  chTitle:"最近、こんな変化があります",
+  change:[{t:"動作を始めるまでに時間がかかる"},{t:"歩き始めに足が出にくいことがある"},{t:"歩幅が小さくなった"},{t:"着替え・食事に以前より時間がかかる"},{t:"声が小さく、聞き返されることが増えた"},{t:"玄関を出る時や方向転換で、足が止まることがある"}],
+  pre:"症状を並べるだけでなく、この変化は田村さんの「生活」の何を変えているでしょう？",
+  qw:"この先、田村さんの生活に起こりうる最悪のことは？",
+  moreTitle:"妻の行動と、本人の言葉",
+  more:[{h:"妻は「安全」を守ろうとしています",t:["朝の着替えを手伝う","食事が遅いと途中から介助する","一人では庭に出さない","庭の水やりも妻が行う"],v:[["妻","転んで骨折でもしたら大変です。できるだけ私がやった方が安心だと思って。"]]},
+   {h:"一郎さん本人は、どう感じている？",v:[["本人","時間はかかるけど、できないわけじゃないんだ。"],["本人","何でもやってもらっていたら、本当に何もできなくなる気がする。"],["本人","庭まで取り上げられたら、何のために家にいるのかわからないよ。"]]},
+   {h:"もう一つ、教えてもらいました",v:[["本人","薬を飲んでしばらくすると、動きやすい時間があるんだ。その時なら、庭にも出やすい。"]]}],
+  look:"本人の言葉から、何が見えてきますか。「できないこと」だけでなく、今もできること（もてる力）にも目を向けて、気になるポイントを挙げましょう。",
+  bkw:["パーキンソン","6年","庭","野菜","花","日課","役割","近所","妻"],
+  worstEx:["転んで骨折し、庭に出られなくなる","何でもやってもらううちに、本当に動けなくなる"],
+  oddEx:["妻が介助で疲れてしまう","庭に出られず、気持ちが落ち込んでしまう"],
+  pointEx:["方向転換で足が止まり、転びそう","妻が何でも手伝っている","「庭まで取り上げられたら」という言葉","薬が効いて動きやすい時間がある","声が小さく、思いが伝わりにくい"],
+  xw:"安全のために何でもやってもらううちに、庭と役割を失い、動かないことで本当に動けなくなる",
+  xo:"妻が一人で介助を抱え込み、疲れきってしまう（支える人が続かなくなる）",
+  xp:["動き出しや歩き始めに時間がかかり、方向転換で足が止まる（転びやすい）","着替えや食事に時間がかかり、妻の手伝いが増えた","一人では庭に出られず、水やりも妻がしている","「庭まで取り上げられたら…」（生きがい・役割）","「時間はかかるけど、できないわけじゃない」（もてる力）","薬が効いて、動きやすい時間がある"],
+  maj:["動き・歩き方","暮らし・役割","家族・支える人","本人の思い・力"],
+  peers:["転ばないように、妻が何でもやってしまっている","庭は田村さんにとって生きがいなんだと思う","動きやすい時間なら、庭に出られるかもしれない","声が小さくて、思いが伝わりにくくなっていそう","奥さんも疲れていないか気になった"],
+  flow:{h:"田村さんで、何を考えた？",sub:"「できなくなったこと」だけでは、看護は決まらない",cols:[["歩行","更衣","食事","庭への移動","時間がかかる"],["時間をかければできる","希望を言葉にできる","庭の経験・意欲がある","動きやすい時間を知っている","妻という支援者がいる"]],msg:"安全を守ること × その人らしい生活。両方を考えて、支援を組み立てる。",focus:["生活への影響","看護につなげる"]}}];
+// 3つの事例に共通する、患者を見るときの思考（授業資料より）
+const FLOW5=[["気づく","いつもとの違い／重要な情報"],["関連づける","情報と情報／背景と変化"],["予測する","この先に何が起こる？"],["生活への影響","この人の生活に何が起こる？"],["看護につなげる","何を支える？どう支える？"]];
+function flowCard(c){ const f=c.flow; return `<div class="card"><b>考え方の流れ</b><span class="note">（授業資料より）</span>
+  <div class="note" style="margin-top:6px">${esc(f.h)}</div><div style="font-size:15px;font-weight:700;margin:2px 0 4px">${esc(f.sub)}</div>
+  ${f.steps?`<ol class="flow">${f.steps.map((s,i)=>`<li><span class="n">${i+1}</span><span><b>${esc(s[0])}</b><span>${esc(s[1])}</span></span></li>`).join("")}</ol>`:""}
+  ${f.cols?`<div class="fcols"><div><div class="note">難しくなったこと</div><ul>${f.cols[0].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div><div class="note">今もできること・もてる力</div><ul>${f.cols[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>`:""}
+  <div class="insight" style="margin-bottom:0">${esc(f.msg)}</div>
+  <div class="note" style="margin-top:12px">3つの事例に共通する、患者を見るときの思考（オレンジが、この事例の中心）</div>
+  <ol class="flow">${FLOW5.map((s,i)=>`<li class="${f.focus.includes(s[0])?"on":""}"><span class="n">${i+1}</span><span><b>${esc(s[0])}</b><span>${esc(s[1])}</span></span></li>`).join("")}</ol></div>`; }
+// 前の版の事例が残っていたら、今の事例に入れかえる
+function fixCase(){ if(!S.cs) return; const f=CASES.find(c=>c.id===S.cs.id); if(f){ S.cs=f; return; }
+  S.cs=pick(CASES); Object.assign(S,{worst:"",odd:"",points:[],inP:"",preacts:new Set(),cm:[],inC:""});
+  const CL=["s1","s2","s2p","s2c"]; if(CL.includes(S.ph)||(S.ph==="rev"&&!S.skipClin)) S.ph="s1"; if(CL.includes(S.paused)) S.paused="s1"; }
+const VIEWS=[
+ {n:"手足・ことば・意識",kw:["右手","左手","手足","手に力","力が入","力が抜","脱力","箸","まひ","麻痺","しびれ","話しにく","話し方","ろれつ","言葉が","言葉の","言語","声が小さ","聞き返","左右差","顔のゆがみ","脳","梗塞","卒中","発作","意識","倒れ","一時的","元に戻","再発","くり返","繰り返","また起こ"]},
+ {n:"血圧・脈・呼吸",kw:["血圧","脈","不整","頻脈","心不全","心臓","心房","呼吸","息","SpO","酸素","苦し","枕","横になる","横になれ","バイタル","数値"]},
+ {n:"体重・むくみ",kw:["体重","むくみ","浮腫","足首","尿","2kg","2.0","水がたま","水分","塩分"]},
+ {n:"動き・歩き方",kw:["歩","動き","動作","動け","すくみ","足が出","足が止","転","ふらつ","着替","更衣","方向転換","小刻み","歩幅","時間がかか","寝たきり","骨折","立ち上が","パーキンソン"]},
+ {n:"薬の飲み方",kw:["薬","飲み忘","服薬","内服","利尿","降圧","飲まない","飲んで","飲め"]},
+ {n:"暮らし・役割",kw:["暮らし","生活","買い物","冷蔵庫","食事","食べ","食欲","栄養","庭","散歩","旅行","役割","日課","楽しみ","生きがい","外出","外に出","喫茶","趣味","家事","野菜","水やり","家に"]},
+ {n:"家族・支える人",kw:["妻","夫婦","夫が","夫を","奥さん","娘","長女","家族","友人","友達","介助","介護","手伝","支え","見守","迷惑","一人","ひとり","孤立","孤独","助けを"]},
+ {n:"本人の思い・力",kw:["治っ","行かなくても","病院","受診","疲れ","年齢","歳だから","前にも","気持ち","思い","不安","落ち込","うつ","やる気","意欲","希望","できないわけ","できること","今もできる","もてる力","自分で","自分のこと","取り上げ","らしさ","らしい生活","我慢"]}];
 const ART_VIEWS=[{n:"人物",kw:["人","四人","男","彼","誰"]},{n:"表情・しぐさ",kw:["顔","目","口","表情","足","手","座","首","肩","立ち","振り返","疲れ"]},{n:"色・形",kw:["色","赤","緑","青","桃","紫","線","形"]},{n:"背景・街",kw:["ビル","街","空","川","汽車","影","日","遠く","背景"]},{n:"並び・構図",kw:["並","ベンチ","横","奥","一列"]},{n:"気持ち・物語",kw:["待","歌","帰","思","さみ","楽し","静か","前に","後","だろう","かな","気持ち","セリフ"]}];
 const viewsOf=t=>VIEWS.filter(v=>v.kw.some(k=>t.includes(k))).map(v=>v.n);
 const artOf=t=>ART_VIEWS.filter(v=>v.kw.some(k=>t.includes(k))).map(v=>v.n);
@@ -246,10 +335,10 @@ const EXPS_N=["看護学生","1年目","2〜3年目","4〜9年目","10年以上"
 const isNurse=()=>!P.org||P.org.ind==="看護";
 const EXPS_now=()=>isNurse()?EXPS_N:EXPS_G;
 const P={org:null,consent:"yes",nick:"",exp:null,posts:{ku:9,pts:7},hist:[
- {d:"11/3",title:"80代女性　心不全で入院中",gaze:"人のこころを読むまなざし",lens:2,rate:25,ku:2,pts:2,own:["人・気持ち・物語を想像"],miss:["呼吸","食事・水分"]},
- {d:"11/4",title:"70代女性　誤嚥性肺炎で入院2日目",gaze:"次を読むまなざし",lens:3,rate:50,ku:3,pts:3,own:["場面・出来事を想像"],miss:["意識・反応"]},
- {d:"11/6",title:"60代男性　大腸の手術の翌日",gaze:"理由をさぐるまなざし",lens:3,rate:50,ku:2,pts:3,own:["なぜ・どういうことか"],miss:["顔色・皮膚"]},
- {d:"11/8",title:"80代男性　足の骨の手術の2日後（認知症あり）",gaze:"つなげて見るまなざし",lens:4,rate:75,ku:4,pts:4,own:["離れたものを結びつける"],miss:["表情・痛み"]}]};
+ {d:"11/3",title:"高橋 和子さん 82歳",gaze:"人のこころを読むまなざし",lens:2,rate:25,ku:2,pts:2,own:["人・気持ち・物語を想像"],miss:["体重・むくみ","薬の飲み方","暮らし・役割"]},
+ {d:"11/4",title:"佐々木 正一さん 79歳",gaze:"次を読むまなざし",lens:3,rate:50,ku:3,pts:3,own:["場面・出来事を想像"],miss:["手足・ことば・意識","薬の飲み方"]},
+ {d:"11/6",title:"田村 一郎さん 77歳",gaze:"理由をさぐるまなざし",lens:3,rate:50,ku:2,pts:3,own:["なぜ・どういうことか"],miss:["家族・支える人","本人の思い・力"]},
+ {d:"11/8",title:"高橋 和子さん 82歳",gaze:"つなげて見るまなざし",lens:4,rate:75,ku:4,pts:4,own:["離れたものを結びつける"],miss:["薬の飲み方"]}]};
 const GAZE={"世界観の内側":"物語の中に入りこむまなざし","世界観の外側":"自分ごとに引き寄せるまなざし","感じたままに表現":"感じたままを受けとめるまなざし","なぜ・どういうことか":"理由をさぐるまなざし","場面・出来事を想像":"次を読むまなざし","人・気持ち・物語を想像":"人のこころを読むまなざし","笑いに変える":"笑いに変えるまなざし","離れたものを結びつける":"つなげて見るまなざし"};
 function gazeOf(){ const cnt={}; [...S.ku1,...S.ku2,...S.ku3].forEach(k=>lensOf(k.join("")).forEach(l=>cnt[l]=(cnt[l]||0)+1)); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]; return top?GAZE[top[0]]:"これから育つまなざし"; }
 
@@ -271,7 +360,7 @@ function bindHintSheet(){ const x=$("shX"); if(x) x.onclick=closeSheet;
   const r=$("shRefresh"); if(r) r.onclick=()=>{ refreshHints(); const el=$("sheet"); if(el){ el.querySelector(".sh-body").innerHTML=hintSheetHTML(); bindHintSheet(); } persist(); }; }
 function hintSheet(){ sheet(hintSheetHTML(),bindHintSheet); }
 function clinPop(from){ sheet(`<div class="sh-head"><h3 class="sh-t">臨床推論verに進みますか？</h3><button class="sh-x" id="shX" aria-label="閉じる">✕</button></div>
-  <p class="lead" style="margin:0">絵で使った見方を、臨床の場面で試します。前の日の様子からこの後を予測し、訪室して気になるポイントを見つけます。</p>
+  <p class="lead" style="margin:0">絵で使った見方を、臨床の事例で試します。その人の普段の様子と、いつもと違うことからこの後を予測し、追加の情報から気になるポイントを見つけます。</p>
   <div class="sh-btns"><button class="btn" id="cpGo">臨床推論verへ進む</button><button class="btn sub" id="cpNo">${from==="end"?"今日は句だけにする（分析を見る）":"句をつづける"}</button></div>`,
   ()=>{ $("shX").onclick=closeSheet; $("cpGo").onclick=()=>{ closeSheet(); S.skipClin=false; go("s1"); }; $("cpNo").onclick=()=>{ closeSheet(); if(from==="end"){ S.skipClin=true; go("rev"); } }; }); }
 function flushWhy(list){ if(!whyPending(list)) return; const v=(S.whyDraft||"").trim(); if(v){ const C=S[list+"C"]||[]; C[S.why.idx]=v; S[list+"C"]=C; } S.why=null; S.whyDraft=""; }
@@ -354,7 +443,7 @@ reset();
 const FLOW=["art1","ku2","peer","s1","s2","s2p","rev"];
 const PIN=["art1","art2","ku2","peer","s1","s2","s2p","s2c"];
 const svgURL=svg=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" '));
-function pinInfo(){ if(S.ph==="s1") return {src:svgURL(sceneSVG(S.cs.sc.night)),alt:S.cs.sc.night.alt,cap:"昨夜の様子（申し送りのイメージ）"}; if(["s2","s2p","s2c"].includes(S.ph)) return {src:svgURL(sceneSVG(S.cs.sc.day)),alt:S.cs.sc.day.alt,cap:"今朝、訪室したとき（本番では臨床写真）"}; return {src:ART,alt:"今日の一枚",cap:"今日の一枚"}; }
+function pinInfo(){ if(["s1","s2","s2p","s2c"].includes(S.ph)) return {src:S.cs.photo,alt:S.cs.alt,cap:S.ph==="s1"?`普段の${S.cs.name}さん`:`普段の${S.cs.name}さん（比べながら読む）`}; return {src:ART,alt:"今日の一枚",cap:"今日の一枚"}; }
 const ZOOM=2.6;
 function bindLoupe(){ const w=$("lw"),img=$("pimg"),lens=$("lens"),btn=$("loupe"); if(!w) return;
   btn.onclick=()=>{ S.loupe=!S.loupe; w.classList.toggle("on",S.loupe); btn.textContent=S.loupe?"虫眼鏡をやめる":"🔍 虫眼鏡"; btn.classList.toggle("on",S.loupe); lens.style.display="none"; };
@@ -504,21 +593,25 @@ function vPeer(){ return {html:`<div class="card"><b>みんなの句</b><div cla
   <div class="q">みんなの句を見て、もう一句（任意）</div>${kuBlock("ku3","d3",EX.ku2)}`,
   foot:`<button class="btn" id="n">次へ</button>`,
   bind(){ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.r; S.reacts.has(i)?S.reacts.delete(i):S.reacts.add(i); render(); }); bindKu("ku3","d3",EX.ku2); $("n").onclick=()=>{ flushWhy("ku3"); clinPop("end"); }; }}; }
-// ③ 事前予測（前日の様子から、書いて予測する）
-function vS1(){ const c=S.cs, ok=S.worst.trim()&&S.odd.trim(); return {html:`<div class="card"><b>${esc(c.title)}</b><div class="note" style="margin-top:6px">前日からの様子（申し送り）</div><div style="font-size:14.5px;line-height:1.7;margin-top:2px">${esc(c.prev)}</div></div>
-  <div class="card"><b>検温データの変化</b><table style="width:100%;font-size:13.5px;margin-top:6px;border-collapse:collapse"><tr style="color:var(--sub)"><td></td><td style="padding:4px 6px">前日夜</td><td style="padding:4px 6px">今朝</td></tr>${c.vit.map(v=>`<tr style="border-top:1px solid var(--line)"><td style="padding:6px 6px 6px 0">${esc(v[0])}</td><td style="padding:6px">${esc(v[1])}</td><td style="padding:6px;font-weight:700">${esc(v[2])}</td></tr>`).join("")}</table></div>
-  <div class="insight">数値の変化と、前日からの様子をあわせて、この人のこの後を予測します。絵で「この後どうなる」を想像したように。</div>
-  <div class="q">起こりうる最悪の事態は？</div><textarea class="ku" id="wo" rows="2" maxlength="${MAXC}" placeholder="${MAXC}字まで" aria-label="最悪の事態">${esc(S.worst)}</textarea><button class="sample" id="exw">例を入れる（デモ用）</button>
-  <div class="q">予想外に起こりうることは？（最悪とは別の角度から）</div><textarea class="ku" id="od" rows="2" maxlength="${MAXC}" placeholder="${MAXC}字まで" aria-label="予想外の事態">${esc(S.odd)}</textarea><button class="sample" id="exo">例を入れる（デモ用）</button>
-  <details class="more"><summary>くわしい説明</summary><div class="note">場面は毎回ランダムに選ばれます（デモでは4つ）。本番では、先生が監修した事例と前日の記録を使います。</div></details>`,
-  foot:`<button class="btn" id="n" ${ok?"":"disabled"}>${ok?"訪室する":"未入力："+[S.worst.trim()?"":"最悪の事態",S.odd.trim()?"":"予想外のこと"].filter(Boolean).join("・")}</button>`,
-  bind(){ const upd=()=>{ const okk=S.worst.trim()&&S.odd.trim(), n=$("n"); n.disabled=!okk; n.textContent=okk?"訪室する":"未入力："+[S.worst.trim()?"":"最悪の事態",S.odd.trim()?"":"予想外のこと"].filter(Boolean).join("・"); };
+// ③ 事前予測（普段の様子と、いつもと違うことから予測する）
+function caseUsual(c){ return `<div class="card"><b>${esc(c.title)}</b><div class="note" style="margin-top:2px">${esc(c.lead)}</div>${c.usual.map(u=>`<div class="usual"><span class="who">${esc(u[0])}</span>${esc(u[1])}</div>`).join("")}${c.voice?`<div class="voice"><span class="who">本人</span>「${esc(c.voice)}」</div>`:""}</div>`; }
+function caseNow(c){ return `<div class="card"><b>${esc(c.chTitle)}</b>${c.change.map(x=>x.v?`<div class="voice"><span class="who">${esc(x.who||"本人")}</span>「${esc(x.t)}」</div>`:`<div class="ob"><span>・</span><span style="flex:1">${x.who?`<span class="who">${esc(x.who)}</span>`:""}${esc(x.t)}</span></div>`).join("")}</div>`; }
+function moreBlocks(c){ return c.more.map(m=>{ const vo=(m.v||[]).map(v=>`<div class="voice"><span class="who">${esc(v[0])}</span>「${esc(v[1])}」</div>`).join(""), vt=m.vit?`<table class="vtab">${m.vit.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`:"";
+  return `<div class="card"><b>${esc(m.h)}</b>${m.sub?`<div class="note" style="margin-top:2px">${esc(m.sub)}</div>`:""}${(m.t||[]).map(t=>`<div class="ob"><span>・</span><span style="flex:1">${esc(t)}</span></div>`).join("")}${m.vfirst?vo+vt:vt+vo}</div>`; }).join(""); }
+function vS1(){ const c=S.cs, ok=S.worst.trim()&&S.odd.trim(), lab=()=>S.worst.trim()&&S.odd.trim()?"追加の情報を見る":"未入力："+[S.worst.trim()?"":"最悪の事態",S.odd.trim()?"":"予想外のこと"].filter(Boolean).join("・");
+  return {html:`${caseUsual(c)}${caseNow(c)}
+  <div class="insight">${esc(c.pre)}<br>普段の様子と、いつもと違うことをあわせて、この人のこの後を予測します。絵で「この後どうなる」を想像したように。</div>
+  <div class="q">${esc(c.qw||"起こりうる最悪の事態は？")}</div><textarea class="ku" id="wo" rows="2" maxlength="${MAXC}" placeholder="${MAXC}字まで" aria-label="最悪の事態">${esc(S.worst)}</textarea><button class="sample" id="exw">例を入れる（デモ用）</button>
+  <div class="q">${esc(c.qo||"予想外に起こりうることは？（最悪とは別の角度から）")}</div><textarea class="ku" id="od" rows="2" maxlength="${MAXC}" placeholder="${MAXC}字まで" aria-label="予想外の事態">${esc(S.odd)}</textarea><button class="sample" id="exo">例を入れる（デモ用）</button>
+  <details class="more"><summary>くわしい説明</summary><div class="note">事例は、授業資料の3つの中から毎回ランダムに選ばれます。写真も資料のものです。熟達者の答えは仮の案で、先生の確認待ちです。</div></details>`,
+  foot:`<button class="btn" id="n" ${ok?"":"disabled"}>${lab()}</button>`,
+  bind(){ const upd=()=>{ const n=$("n"); n.disabled=!(S.worst.trim()&&S.odd.trim()); n.textContent=lab(); };
    $("wo").oninput=e=>{S.worst=e.target.value; upd();}; $("od").oninput=e=>{S.odd=e.target.value; upd();};
    $("exw").onclick=()=>{S.worst=pick(S.cs.worstEx); render();}; $("exo").onclick=()=>{S.odd=pick(S.cs.oddEx); render();}; $("n").onclick=()=>go("s2"); }}; }
-// ④ パッと見（疑う目で、気になるポイントを書く）
-function vS2(){ const c=S.cs, ok=S.points.length; return {html:`<div class="card"><b>訪室しました</b><div style="font-size:14.5px;line-height:1.7;margin-top:4px">${esc(c.scene)}</div></div>
-
-  <div class="insight shu">「大丈夫そう」で終わらせず、疑う目で見ましょう。次の信号（緑・黄・赤）の判断につながる、気になるポイントは？</div>
+// ④ パッと見（追加の情報を疑う目で読み、気になるポイントを書く）
+function vS2(){ const c=S.cs, ok=S.points.length; return {html:`${moreBlocks(c)}
+  <details class="more"><summary>③で読んだことを見返す</summary>${caseUsual(c)}${caseNow(c)}</details>
+  <div class="insight shu">${esc(c.look)}</div>
   ${S.points.map(o=>`<div class="ob"><span>・</span><span style="flex:1">${esc(o)}</span></div>`).join("")}
   <div class="addrow"><input class="ku" id="inP" maxlength="${MAXC}" placeholder="気になるポイント（${MAXC}字まで）" value="${esc(S.inP)}" aria-label="気になるポイント"><button id="addP" ${S.inP.trim()?"":"disabled"}>追加</button></div><button class="sample" id="exP">例を入れる（デモ用）</button>`,
   foot:`<button class="btn" id="n" ${ok?"":"disabled"}>${ok?"みんなの気づきを見る":"未入力：気になるポイント"}</button>`,
@@ -526,7 +619,7 @@ function vS2(){ const c=S.cs, ok=S.points.length; return {html:`<div class="card
    b.onclick=()=>{ const t=S.inP.trim(); if(!t) return; S.points.push(t); S.inP=""; render(); };
    $("exP").onclick=()=>{ const left=S.cs.pointEx.filter(x=>!S.points.includes(x)); S.inP=pick(left.length?left:S.cs.pointEx); render(); }; $("n").onclick=()=>go("s2p"); }}; }
 // ④ みんなの気づき → コメント
-function vS2p(){ return {html:`<div class="card"><b>みんなの気づき</b><div class="note">同じ場面を見た仲間が、気になったポイントです。自分にはなかった視点はありますか。</div></div>
+function vS2p(){ return {html:`<div class="card"><b>みんなの気づき</b><div class="note">同じ事例を読んだ仲間が、気になったポイントです。自分にはなかった視点はありますか。</div></div>
   ${S.cs.peers.map((x,i)=>`<div class="ob" style="align-items:center"><span style="flex:1">${esc(x)}<span class="note" style="display:block">${esc(S.who[(i+2)%S.who.length].n)}・${esc(S.who[(i+2)%S.who.length].e)}</span></span><button class="chip ${S.preacts.has(i)?"on":""}" data-pr="${i}" style="font-size:12px;padding:6px 10px;white-space:nowrap">${S.preacts.has(i)?"ハッとした！":"その視点なかった"}</button></div>`).join("")}
   <div class="q">みんなの気づきを見て、新しく気になったこと（コメント）</div>
   ${S.cm.map(o=>`<div class="ob new"><span>＋</span><span style="flex:1">${esc(o)}</span></div>`).join("")}
@@ -548,62 +641,6 @@ function vS2c(){ const ok=S.cm.length; return {html:`<div class="card"><b>みん
    $("exC").onclick=()=>{ const pool=[...S.cs.peers.filter((_,i)=>S.preacts.has(i)).map(x=>"仲間の気づきを見て、"+x.replace(/。$/,"")),...S.cs.pointEx].filter(x=>!S.points.includes(x)&&!S.cm.includes(x)); S.inC=pick(pool.length?pool:S.cs.pointEx).slice(0,MAXC); render(); };
    $("n").onclick=()=>go("rev"); $("skip").onclick=()=>go("rev"); }}; }
 
-// ===== 熟達者の事前予測とパッと見（場面ごと・仮） =====
-const CASE_EXPERT=[
- {xw:"SpO₂の低下と呼吸数の増加から、夜の誤嚥で肺炎が悪化し、呼吸が苦しくなる",xo:"口数が少ないのは、低酸素や熱による意識の変化かもしれない",xp:["呼びかけへの反応と、目の開き方","唇と顔の色","呼吸の速さと、肩で息をしていないか","痰の色と量","酸素の管が外れていないか"]},
- {xw:"脈が速く血圧が下がり、排液の赤が濃い。お腹の中で出血している",xo:"痛みが強いのは、出血や縫ったところの問題のサインかもしれない",xp:["顔色と冷や汗","排液の色と量","お腹の張りと痛みの場所","起き上がるときのふらつき","点滴の管の状態"]},
- {xw:"体重が増え尿が減り、SpO₂も下がった。心不全が悪化して呼吸が保てなくなる",xo:"息苦しさで眠れず、不安から脈がさらに速くなる",xp:["横になれるか、座ったまま息をしていないか","足や背中のむくみ","唇や指先の色","水分をどれだけとったか","話すときの息切れ"]},
- {xw:"熱が出て落ち着かず、ベッドから降りて転び、手術した足を痛める",xo:"落ち着きのなさは、尿が出ないことや感染のサインかもしれない",xp:["ベッドから降りようとしていないか","点滴が抜けかけていないか","顔の赤さと汗（熱）","呼び鈴に手が届くか","トイレに行きたそうにしていないか"]}];
-CASES.forEach((c,i)=>Object.assign(c,CASE_EXPERT[i]));
-// ===== 場面のイラスト（同じ人の、昨夜と今朝） =====
-function sceneSVG(o){
-  const skin={normal:"#F1C9A5",pale:"#EDE3D6",red:"#EFA58C"}[o.face||"normal"], lip=o.face==="pale"?"#D9C3BE":"#C9776B";
-  let hx=88,hy=126; if(o.pose==="raised"){hx=104;hy=86;} if(o.pose==="edge"){hx=292;hy=92;}
-  const hair=o.sex==="f"?`<circle cx="${hx-12}" cy="${hy-6}" r="7" fill="#C9C6C2"/><path d="M${hx-16} ${hy-2} a16 16 0 0 1 32 -4" fill="#C9C6C2"/>`:`<path d="M${hx-15} ${hy-4} a15 13 0 0 1 30 -2 l-2 -4 a14 12 0 0 0 -26 0z" fill="#8E8A86"/>`;
-  const eyes=o.eyes==="closed"?`<path d="M${hx-7} ${hy+1} q3 2 6 0 M${hx+2} ${hy+1} q3 2 6 0" stroke="#4A3F38" stroke-width="1.6" fill="none"/>`:`<circle cx="${hx-4}" cy="${hy}" r="1.8" fill="#4A3F38"/><circle cx="${hx+5}" cy="${hy}" r="1.8" fill="#4A3F38"/>`;
-  const brow=o.grimace?`<path d="M${hx-8} ${hy-6} l6 2 M${hx+9} ${hy-6} l-6 2" stroke="#4A3F38" stroke-width="1.6"/>`:"";
-  const mouth=o.grimace?`<path d="M${hx-4} ${hy+8} l2 -2 l2 2 l2 -2 l2 2" stroke="${lip}" stroke-width="1.6" fill="none"/>`:`<path d="M${hx-3} ${hy+8} h7" stroke="${lip}" stroke-width="2" stroke-linecap="round"/>`;
-  const head=`<circle cx="${hx}" cy="${hy}" r="15" fill="${skin}"/>${hair}${eyes}${brow}${mouth}`;
-  const sweat=o.sweat?`<path d="M${hx+18} ${hy-10} q3 5 0 7 q-3 -2 0 -7z M${hx-20} ${hy-4} q3 5 0 7 q-3 -2 0 -7z" fill="#7FB3D5"/>`:"";
-  const breath=o.breath?`<path d="M${hx+22} ${hy+22} q6 -4 0 -8 M${hx+28} ${hy+24} q7 -5 0 -10" stroke="#9AA7B0" stroke-width="1.5" fill="none"/>`:"";
-  const restless=o.restless?`<path d="M${hx-26} ${hy+30} l-6 -3 M${hx-26} ${hy+36} l-7 0 M${hx-26} ${hy+42} l-6 3" stroke="#B8A8A0" stroke-width="1.5"/>`:"";
-  const cannula=o.o2?`<path d="M${hx+4} ${hy+4} q14 6 10 -30 q-4 -40 -40 -46" stroke="#7DB7C9" stroke-width="1.6" fill="none"/><rect x="${hx-48}" y="${hy-82}" width="22" height="12" rx="2" fill="#2E6D63"/><text x="${hx-37}" y="${hy-73}" font-size="7" text-anchor="middle" fill="#fff">O2</text>`:"";
-  // ベッド
-  let bed=`<rect x="34" y="150" width="270" height="22" rx="4" fill="#DCE6EA"/><rect x="34" y="172" width="270" height="10" fill="#A9B8C0"/><rect x="40" y="182" width="6" height="34" fill="#8F9EA6"/><rect x="292" y="182" width="6" height="34" fill="#8F9EA6"/>`;
-  let body="";
-  const pillows=o.pillows||1; let pil=""; for(let i=0;i<pillows;i++) pil+=`<rect x="${52}" y="${136-i*9}" width="44" height="14" rx="6" fill="#FFFFFF" stroke="#D5DDE1"/>`;
-  if(o.pose==="raised"){ bed=`<path d="M40 150 L80 82 L96 86 L60 152z" fill="#DCE6EA"/>`+bed;
-    body=`<path d="M92 100 q18 -4 26 10 l8 40 h-40z" fill="#B9D3E6"/><rect x="118" y="136" width="176" height="26" rx="10" fill="#B9D3E6"/>${o.edema?`<ellipse cx="300" cy="150" rx="11" ry="9" fill="${skin}" stroke="#D99A84"/><ellipse cx="300" cy="166" rx="11" ry="9" fill="${skin}" stroke="#D99A84"/>`:""}${head}`; }
-  else if(o.pose==="edge"){ body=`${pil}<rect x="100" y="138" width="150" height="20" rx="8" fill="#B9D3E6"/><path d="M276 104 h30 l4 48 h-38z" fill="#C8D9C1"/><path d="M282 152 l-4 56 h10 l6 -56z M298 152 l6 56 h10 l-6 -56z" fill="#9EB3C2"/>${head}`; }
-  else { body=`${pil}${head}<rect x="104" y="128" width="190" height="30" rx="12" fill="#B9D3E6"/>${o.edema?`<ellipse cx="300" cy="140" rx="11" ry="8" fill="${skin}" stroke="#D99A84"/>`:""}`; }
-  const arm=o.pose==="edge"?{x:276,y:120}:o.pose==="raised"?{x:122,y:122}:{x:150,y:132};
-  const iv=o.iv?`<rect x="338" y="40" width="4" height="176" fill="#B5C0C6"/><rect x="326" y="44" width="28" height="36" rx="5" fill="#EAF2F5" stroke="#B5C0C6"/><path d="M340 80 C 330 120, ${arm.x+40} ${arm.y-30}, ${arm.x} ${arm.y}" stroke="#9FB4BE" stroke-width="1.6" fill="none"/>${o.ivWrap?`<path d="M${arm.x-6} ${arm.y-6} q12 4 0 8 q-12 4 0 8 q12 4 0 8" stroke="#9FB4BE" stroke-width="1.6" fill="none"/>`:""}${o.ivPull?`<path d="M${arm.x+10} ${arm.y-14} l8 -6 M${arm.x+16} ${arm.y-8} l8 -4" stroke="#D9785D" stroke-width="1.5"/>`:""}`:"";
-  const drain=o.drain?`<path d="M200 160 q-2 20 8 30" stroke="#C9A9A3" stroke-width="2" fill="none"/><rect x="200" y="188" width="24" height="26" rx="4" fill="#FFFFFF" stroke="#C9B3AE"/><rect x="202" y="${o.drain==="dark"?196:204}" width="20" height="${o.drain==="dark"?16:8}" rx="2" fill="${o.drain==="dark"?"#B5413A":"#E3A59C"}"/>`:"";
-  const table=o.table?`<rect x="312" y="146" width="70" height="6" rx="2" fill="#C8B79F"/><rect x="345" y="152" width="5" height="64" fill="#B3A38C"/>`:"";
-  const tray=o.tray?`<ellipse cx="330" cy="142" rx="11" ry="5" fill="#FFFFFF" stroke="#D5C9B5"/><ellipse cx="330" cy="140" rx="7" ry="2.5" fill="#F3E7C9"/>`:"";
-  const tissue=o.tissue?`<circle cx="356" cy="141" r="5" fill="#FFFFFF" stroke="#DDD"/><circle cx="364" cy="142" r="4" fill="#FFFFFF" stroke="#DDD"/><circle cx="361" cy="137" r="2" fill="#E8D98A"/>`:"";
-  const pitcher=o.pitcher?`<path d="M362 118 h14 l-2 26 h-10z" fill="none" stroke="#9FB4BE" stroke-width="1.6"/>`:"";
-  const bellPos=o.bell==="floor"?[318,224]:o.bell==="shelf"?[372,98]:o.bell==="bed"?[arm.x+14,arm.y+18]:null;
-  const bell=bellPos?`<rect x="${bellPos[0]-5}" y="${bellPos[1]-6}" width="10" height="12" rx="3" fill="#E07A5F"/>${o.bell==="shelf"?`<rect x="356" y="104" width="34" height="4" fill="#C8B79F"/>`:""}`:"";
-  const monitor=o.spo2?`<rect x="296" y="20" width="62" height="36" rx="4" fill="#24343D"/><text x="327" y="44" font-size="11" text-anchor="middle" fill="#8FE3C0">SpO₂ ${o.spo2}</text>`:"";
-  const win=o.night?`<rect x="150" y="22" width="90" height="56" rx="3" fill="#2C3E66"/><circle cx="222" cy="38" r="7" fill="#F4E7B0"/>`:`<rect x="150" y="22" width="90" height="56" rx="3" fill="#CFE6F2"/><circle cx="220" cy="40" r="9" fill="#F7D774"/>`;
-  return `<svg viewBox="0 0 400 240" role="img" aria-label="${esc(o.alt)}"><rect width="400" height="240" fill="${o.night?"#C9CFD9":"#F3F0E8"}"/><rect width="400" height="140" fill="${o.night?"#AEB8C8":"#E8EDEF"}"/>${win}${monitor}${bed}${body}${cannula}${iv}${drain}${table}${tray}${tissue}${pitcher}${bell}${sweat}${breath}${restless}${o.night?`<rect width="400" height="240" fill="#1E2A44" opacity=".18"/>`:""}</svg>`;
-}
-const SCENES=[
- {night:{alt:"昨夜：酸素の管をつけ、仰向けで目を開けている高齢の女性。咳をしている",sex:"f",pose:"lie",eyes:"open",o2:1,iv:1,breath:1,bell:"bed",table:1,tray:1,night:1,spo2:"96"},
-  day:{alt:"今朝：目を閉じて横になる女性。唇が白っぽく、肩で息をしている。粥が残り、ティッシュがあり、呼び鈴は棚の上",sex:"f",pose:"lie",eyes:"closed",face:"pale",o2:1,iv:1,breath:1,bell:"shelf",table:1,tray:1,tissue:1,spo2:"92"}},
- {night:{alt:"昨夜：顔をしかめて横になる男性。点滴とお腹の管、排液はうすい赤",sex:"m",pose:"lie",eyes:"open",grimace:1,iv:1,drain:"light",bell:"bed",night:1},
-  day:{alt:"今朝：起き上がろうとして顔をしかめ、額に汗をかく男性。排液の赤が濃く、点滴の管が引っ張られている",sex:"m",pose:"raised",eyes:"open",grimace:1,face:"pale",sweat:1,iv:1,ivPull:1,drain:"dark",bell:"bed"}},
- {night:{alt:"昨夜：枕を2つ重ねて横になる女性。足先がむくんでいる",sex:"f",pose:"lie",pillows:2,eyes:"open",breath:1,edema:1,iv:0,bell:"bed",table:1,pitcher:1,night:1,spo2:"95"},
-  day:{alt:"今朝：ベッドを起こして座り、肩で息をする女性。足首が強くむくみ、水差しは空",sex:"f",pose:"raised",eyes:"open",face:"pale",breath:1,edema:1,bell:"bed",table:1,pitcher:1,spo2:"91"}},
- {night:{alt:"昨夜：目を開けて落ち着かず、点滴を触っている高齢の男性",sex:"m",pose:"lie",eyes:"open",restless:1,iv:1,bell:"bed",night:1},
-  day:{alt:"今朝：ベッドの端に足を下ろしかけた男性。顔が赤く汗ばみ、点滴の管が腕に巻きつき、呼び鈴は床に落ちている",sex:"m",pose:"edge",eyes:"open",face:"red",sweat:1,iv:1,ivWrap:1,bell:"floor"}}];
-CASES.forEach((c,i)=>{c.sc=SCENES[i];});
-const CASE_PEERS=[["酸素の管がちゃんと鼻に入っているか気になった","粥が残っているので、食べられていない理由が気になる","目を閉じているけど、眠っているだけかわからない","ティッシュが多い。痰の量が増えているかも","呼び鈴が遠くて、押せないと思う"],
- ["汗をかいているのに、顔色が白いのが気になる","排液の赤が昨日より濃く見える","一人で起き上がろうとしていて、転びそう","点滴の管が引っ張られていて抜けそう","痛みを我慢している顔に見える"],
- ["横にならずに座っているのは、苦しいからかも","足首のむくみが昨日より強そう","水差しが空なのは、たくさん飲んだからか","話すときに息が切れている","唇の色が少し暗い気がする"],
- ["ベッドから降りようとしていて、転びそう","点滴の管が腕に巻きついている","呼び鈴が床に落ちていて押せない","顔が赤いのは熱があるからかも","トイレに行きたいのかもしれない"]];
-CASES.forEach((c,i)=>{c.peers=CASE_PEERS[i];});
 function compareBox(mine,exp,ownLabel,expLabel){ const both=mine.filter(x=>exp.includes(x)), me=mine.filter(x=>!exp.includes(x)), ex=exp.filter(x=>!mine.includes(x));
   const row=(t,arr,col,empty)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0;white-space:nowrap;color:${col};font-weight:700;vertical-align:top">${t}</td><td style="padding:6px 0">${arr.length?arr.map(x=>`「${esc(x)}」`).join(""):`<span class="note">${empty}</span>`}</td></tr>`;
   return `<table style="width:100%;font-size:13px;margin-top:8px;border-collapse:collapse">${row("共通",both,"var(--text)","なし")}${row(ownLabel,me,"var(--ink-d)","なし")}${row(expLabel,ex,"var(--shu)","なし")}</table>`; }
@@ -613,29 +650,29 @@ const VITAL_KW=["熱","脈","血圧","酸素","SpO","呼吸数","体温","体重
 function analyze(){ const L1=lensOf(S.ku1.flat().join("")), L2=lensOf(S.ku2.flat().join("")), L3=lensOf(S.ku3.flat().join("")), Lall=[...new Set([...L1,...L2,...L3])];
   const new2=L2.filter(x=>!L1.includes(x)), new3=L3.filter(x=>!L1.includes(x)&&!L2.includes(x));
   const EL=[...new Set(EXPERT_KU.flatMap(e=>e.lens))], own=Lall.filter(x=>!EL.includes(x)), expOnly=EL.filter(x=>!Lall.includes(x)), shared=Lall.filter(x=>EL.includes(x));
-  const pW=viewsOf(S.worst), pO=viewsOf(S.odd), pAll=[...new Set([...pW,...pO])], oddNew=pO.filter(x=>!pW.includes(x)), usedVital=VITAL_KW.some(k=>(S.worst+S.odd).includes(k));
+  const pW=viewsOf(S.worst), pO=viewsOf(S.odd), pAll=[...new Set([...pW,...pO])], oddNew=pO.filter(x=>!pW.includes(x)), usedVital=(S.cs.bkw||[]).some(k=>(S.worst+S.odd).includes(k));
   const pt=viewsOf(S.points.join("")), ptAfter=viewsOf(S.cm.join("")).filter(x=>!viewsOf(S.points.join("")).includes(x)), confirmed=pAll.filter(x=>pt.includes(x)), notChecked=pAll.filter(x=>!pt.includes(x)), miss=S.cs.maj.filter(x=>!pt.includes(x)), hit=S.cs.maj.filter(x=>pt.includes(x));
   const taken=new Set(), bridges=[]; S.hints.forEach((h,i)=>{ if(!(S.hc[i]||"").trim()&&S.hintSel!==i) return; const c=(TAG[h.tag].clin||[]).filter(x=>pt.includes(x)&&!taken.has(x)); if(c.length&&bridges.length<2){ c.forEach(x=>taken.add(x)); bridges.push({h,c}); } });
   return {ptAfter,L1,L2,L3,Lall,new2,new3,EL,own,expOnly,shared,pW,pO,oddNew,usedVital,pt,confirmed,notChecked,miss,hit,bridges,rate:Math.round(hit.length/S.cs.maj.length*100)}; }
 const chipsOf=(all,on)=>`<div class="chips" style="margin-top:6px">${all.map(n=>`<span class="chip ${on.includes(n)?"on":""}" style="cursor:default">${esc(n)}</span>`).join("")}</div>`;
 const q=a=>a.map(x=>`「${esc(x)}」`).join("");
 function vRev(){ const a=analyze(), CV=VIEWS.map(v=>v.n), dot=(on,c)=>`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${on?c:"var(--mist2)"}"></span>`;
-  const gz=gazeOf(), roots=[]; if(a.miss.length) roots.push(`熟達者の多くが最初に気にする${q(a.miss.slice(0,2))}を、次は疑ってみましょう`); if(!a.usedVital) roots.push("検温データの変化（前日夜→今朝）を、予測の根拠にしましょう"); if(a.notChecked.length) roots.push(`予測した${q(a.notChecked.slice(0,2))}を、訪室して確かめに行きましょう`); if(!a.oddNew.length) roots.push("予想外の事態は、最悪とは別の角度から考えてみましょう"); if(!roots.length) roots.push("押さえどころは、しっかり押さえられています");
+  const gz=gazeOf(), roots=[]; if(a.miss.length) roots.push(`熟達者の多くが最初に気にする${q(a.miss.slice(0,2))}を、次は疑ってみましょう`); if(!a.usedVital) roots.push("普段の様子（持病・薬・暮らし）を、予測の根拠にしましょう"); if(a.notChecked.length) roots.push(`予測した${q(a.notChecked.slice(0,2))}を、追加の情報で確かめましょう`); if(!a.oddNew.length) roots.push("予想外の事態は、最悪とは別の角度から考えてみましょう"); if(!roots.length) roots.push("押さえどころは、しっかり押さえられています");
   const youOnlyClin=a.pt.filter(x=>!viewsOf(S.cs.xp.join("")).includes(x)), mochi=[]; if(a.own.length) mochi.push(`句では${q(a.own)}の見方が、熟達者にはないあなたらしさです`); if(youOnlyClin.length) mochi.push(`臨床では${q(youOnlyClin)}に目が向きました。熟達者が挙げなかった視点です`); if(a.new2.length) mochi.push(`ヒントを使って${q(a.new2.slice(0,2))}へ見方を広げられる、やわらかさがあります`); if(a.bridges.length) mochi.push("絵で使った見方を、臨床の場面でも使えています");
   const summary=`<div class="card" style="background:var(--mist)"><b style="font-size:16px">全体サマリ</b>
    <div class="note" style="margin-top:8px">押さえておきたいポイント（根）</div><ul style="margin:4px 0 10px 18px;padding:0;font-size:14px;line-height:1.7">${roots.slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul>
    <div class="note">あなたの持ち味（まなざし）</div><div style="font-size:17px;font-weight:700;color:var(--ink-d);margin:4px 0">${esc(gz)}</div><ul style="margin:4px 0 0 18px;padding:0;font-size:14px;line-height:1.7">${(mochi.length?mochi:["まずは、目にとまったものを言葉にしていきましょう"]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
-  return {html:`<h2>今日のいっぷ句の分析</h2>${summary}<div class="ip-sep">${ippukuAnalysis(a)}</div><div class="ip-sep"><div class="ip-head"><h2 style="margin:0">臨床推論分析</h2></div>
-  <div class="card" style="margin-top:12px"><b>③ 事前予測</b><img src="${svgURL(sceneSVG(S.cs.sc.night))}" alt="${esc(S.cs.sc.night.alt)}" style="display:block;width:100%;max-height:170px;object-fit:contain;border-radius:10px;background:var(--surface);margin:8px 0"><div class="note">昨夜の様子</div><div class="note" style="margin-top:4px">最悪：${esc(S.worst)}<br>予想外：${esc(S.odd)}</div><div class="note" style="margin-top:6px">${a.usedVital?"検温データの変化を、予測に使えました。":"熟達者は、検温データの変化（前日夜→今朝）を予測の根拠にしていました。次は数値の変化も材料にしてみましょう。"}${a.oddNew.length?`予想外の事態で、最悪とは別の角度（${q(a.oddNew)}）から考えられました。`:"予想外の事態が、最悪の事態と同じ方向でした。別の角度からも考えてみましょう。"}</div>
+  return {html:`<h2>今日のいっぷ句の分析</h2>${summary}<div class="ip-sep">${ippukuAnalysis(a)}</div><div class="ip-sep"><div class="ip-head"><h2 style="margin:0">臨床推論分析</h2></div><p class="note" style="margin:6px 0 0">事例：${esc(S.cs.title)}（授業資料より）。熟達者の答えは仮の案です。<span class="pend">先生の確認待ち</span></p>
+  <div class="card" style="margin-top:12px"><b>③ 事前予測</b><img src="${esc(S.cs.photo)}" alt="${esc(S.cs.alt)}" style="display:block;width:100%;max-height:170px;object-fit:contain;border-radius:10px;background:var(--surface);margin:8px 0"><div class="note">普段の${esc(S.cs.name)}さん</div><div class="note" style="margin-top:4px">最悪：${esc(S.worst)}<br>予想外：${esc(S.odd)}</div><div class="note" style="margin-top:6px">${a.usedVital?"普段の様子（持病・薬・暮らし）を、予測に使えました。":"熟達者は、普段の様子（持病・薬・暮らし）と、いつもと違うことをつないで予測していました。次は背景も材料にしてみましょう。"}${a.oddNew.length?`予想外の事態で、最悪とは別の角度（${q(a.oddNew)}）から考えられました。`:"予想外の事態が、最悪の事態と同じ方向でした。別の角度からも考えてみましょう。"}</div>
    <div class="note" style="margin-top:10px;color:var(--text);font-weight:700">熟達者との違い（予測した観点）</div>${compareBox([...new Set([...a.pW,...a.pO])],[...new Set([...viewsOf(S.cs.xw),...viewsOf(S.cs.xo)])],"あなただけ","熟達者だけ")}
-   <details class="more"><summary>熟達者の予測を見る</summary><div class="note">最悪：${esc(S.cs.xw)}<br>予想外：${esc(S.cs.xo)}</div></details></div>
-  <div class="card"><b>④ パッと見：気になるポイント ${S.points.length}つ</b><img src="${svgURL(sceneSVG(S.cs.sc.day))}" alt="${esc(S.cs.sc.day.alt)}" style="display:block;width:100%;max-height:170px;object-fit:contain;border-radius:10px;background:var(--surface);margin:8px 0"><div class="note">今朝、訪室したとき</div>${chipsOf(CV,a.pt)}<div class="note" style="margin-top:6px">熟達者が最初に気にする点のうち ${a.hit.length}／${S.cs.maj.length} を押さえました。${a.confirmed.length?`予測していた${q(a.confirmed)}を、訪室して確かめに行けました。`:""}${a.notChecked.length?`予測した${q(a.notChecked)}は、まだ確かめていません。`:""}</div>
+   <details class="more"><summary>熟達者の予測を見る（仮）</summary><div class="note">最悪：${esc(S.cs.xw)}<br>予想外：${esc(S.cs.xo)}</div></details></div>
+  <div class="card"><b>④ パッと見：気になるポイント ${S.points.length}つ</b><div class="note">${esc(S.cs.moreTitle)}を読んで</div>${chipsOf(CV,a.pt)}<div class="note" style="margin-top:6px">熟達者が最初に気にする点のうち ${a.hit.length}／${S.cs.maj.length} を押さえました。${a.confirmed.length?`予測していた${q(a.confirmed)}を、追加の情報で確かめられました。`:""}${a.notChecked.length?`予測した${q(a.notChecked)}は、まだ確かめていません。`:""}</div>
    <div class="note" style="margin-top:6px">みんなの気づきで「その視点なかった」：${S.preacts.size}件／追加したコメント：${S.cm.length}件。${a.ptAfter.length?`みんなの気づきを見たあと、新しく${q(a.ptAfter)}に目が向きました。`:""}</div>
    <div class="note" style="margin-top:10px;color:var(--text);font-weight:700">熟達者との違い（気にした観点）</div>${compareBox(a.pt,[...new Set(viewsOf(S.cs.xp.join("")))],"あなただけ","熟達者だけ")}
-   <details class="more"><summary>熟達者が気にしたポイントを見る</summary><div class="note">${S.cs.xp.map(x=>"・"+esc(x)).join("<br>")}</div></details></div>
-  ${a.bridges.map(x=>`<div class="insight">絵のヒント「${esc(TAG[x.h.tag].n)}」の見方が、場面では<b>${q(x.c)}</b>として出ています。</div>`).join("")}
+   <details class="more"><summary>熟達者が気にしたポイントを見る（仮）</summary><div class="note">${S.cs.xp.map(x=>"・"+esc(x)).join("<br>")}</div></details></div>
+  ${a.bridges.map(x=>`<div class="insight">絵のヒント「${esc(TAG[x.h.tag].n)}」の見方が、事例では<b>${q(x.c)}</b>として出ています。</div>`).join("")}
   ${a.miss.length?`<div class="insight shu">次は<b>${q(a.miss.slice(0,2))}</b>も疑ってみましょう。熟達者の多くが、この場面で最初に気にする点です。</div>`:`<div class="insight">熟達者の多くが最初に気にする点を、すべて押さえられています。</div>`}
-  <div class="insight">書いた気になるポイントは、次の「信号（緑・黄・赤）」を決める材料になります。</div>
+  ${flowCard(S.cs)}
   </div>`,
   foot:`<button class="btn" id="n">${S.fromHist?"一覧に戻る":"おわる"}</button>`, bind(){ bindIppuku(); if(!S.saved){ S.saved=true; P.posts.ku+=S.ku1.length+S.ku2.length+S.ku3.length; P.posts.pts+=S.points.length; P.hist.push({d:"今日",today:true,title:S.cs.title,gaze:gz,lens:a.Lall.length,rate:a.rate,ku:S.ku1.length+S.ku2.length+S.ku3.length,pts:S.points.length,own:a.own,miss:a.miss}); } $("n").onclick=()=>{ if(S.fromHist){ S.fromHist=false; go("hist"); } else go("done"); }; }}; }
 const _vRevFull=vRev;
@@ -669,7 +706,7 @@ function vShare(){ const all=[...S.ku1,...S.ku2,...S.ku3]; if(S.sel===undefined)
   bind(){ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{S.sel=+b.dataset.s; render();}); $("b").onclick=()=>go("done"); $("go2").onclick=()=>{S.shared=true; render();}; }}; }
 
 // ===== LINE版（LIFF）の仕組み =====
-const LIFF_ID="2012192016-D0MCxjX9", APP_VER="0.26.0", KEY="ippuku-lite-v1";
+const LIFF_ID="2012192016-D0MCxjX9", APP_VER="0.27.0", KEY="ippuku-lite-v1";
 const ADD_FRIEND="https://line.me/R/ti/p/@777vdkoq";
 const LINKS={company:"https://pokkeishi.studio.site/",video:"https://www.youtube.com/watch?v=g8ZsscBmsvM"};
 const LOGO_URL="https://hikino1212.github.io/ippuku-liff/logo.png";
@@ -708,7 +745,7 @@ async function shareApp(){
     footer:{type:"box",layout:"vertical",spacing:"sm",contents:[{type:"button",style:"primary",color:"#2F5D50",action:{type:"uri",label:"友だち追加して始める",uri:ADD_FRIEND}},{type:"button",style:"link",height:"sm",color:"#2F5D50",action:{type:"uri",label:"紹介動画を見る",uri:LINKS.video}},{type:"text",text:"合同会社ぽっけいし｜特許出願中",size:"xxs",color:"#9A8B78",align:"center",decoration:"underline",action:{type:"uri",label:"会社サイト",uri:LINKS.company}}]}}};
   try{ await liff.shareTargetPicker([msg]); }catch(e){ alert("送れませんでした"); } }
 function boot(){ let md=null; try{ md=localStorage.getItem("ippuku-mode"); }catch(e){} if(md==="full"){ location.replace("sora.html"+location.search+location.hash); return; }
-  restore(); if(S.ph==="art2") S.ph="ku2"; if(S.paused==="art2") S.paused="ku2"; const view=param("view"), org=orgFromText(param("org"));
+  restore(); if(S.ph==="art2") S.ph="ku2"; if(S.paused==="art2") S.paused="ku2"; fixCase(); const view=param("view"), org=orgFromText(param("org"));
   if(org&&!(P.org&&P.org.code===org)){ selectOrg(org); return; }
   if(view==="history"&&P.org){ go("hist"); return; }
   if((view==="join"||view==="settings")){ if(!P.org){ go("org"); return; } S.tmp={nick:P.nick,exp:P.exp,org:P.org.code,consent:P.consent,mode:"lite"}; go("set"); return; }
